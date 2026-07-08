@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  /* Ledger palette — paper, pine ink, stamp gold, receipt red */
+  --color-paper: #FAF8F1;
+  --color-paper-dim: #F0EDE3;
+  --color-ink: #16231F;
+  --color-ink-soft: #2B3B35;
+  --color-pine: #1F3B33;
+  --color-pine-light: #2E5347;
+  --color-gold: #B9862F;
+  --color-gold-light: #D9A94F;
+  --color-stamp-red: #A6402F;
+  --color-slate: #5B6660;
+  --color-line: #DFDACB;
+
+  --font-display: "Space Grotesk", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+}
+
+html, body, #root {
+  height: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, .font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-tab {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Ledger-style ruled background for the auth/portal pages */
+.ruled-paper {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent,
+    transparent 27px,
+    var(--color-line) 28px
+  );
+}
+
+/* Ink stamp badge signature element */
+.ink-stamp {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  border: 1.5px solid currentColor;
+  border-radius: 9999px;
+  padding: 0.15rem 0.65rem;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  transform: rotate(-2deg);
+}
+
+::selection {
+  background: var(--color-gold-light);
+  color: var(--color-ink);
+}
+
+/* subtle custom scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--color-line); border-radius: 8px; }
